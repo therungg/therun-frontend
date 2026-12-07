@@ -9,5 +9,5 @@ export default async function SupportPage() {
 export const metadata = buildMetadata({
     title: 'Support therun.gg',
     description:
-        'Support therun.gg to unlock cloud backups of every splits upload, unlimited LiveSplit layouts, custom name styling, Discord access, and more — while keeping the site free, ad-free, and independent for everyone.',
+        'Support therun.gg on Patreon. Supporters get splits backups, unlimited LiveSplit layouts, a styled name and a Discord role.',
 });

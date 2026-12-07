@@ -5,7 +5,7 @@ import type {
     FeaturedPatronsResponse,
 } from '../../types/patreon.types';
 
-async function fetchUserPicture(
+export async function fetchUserPicture(
     username: string | null,
 ): Promise<string | null> {
     if (!username) return null;
