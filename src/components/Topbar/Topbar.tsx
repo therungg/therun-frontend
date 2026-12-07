@@ -16,7 +16,6 @@ import {
     aboutItems,
     competeItems,
     exploreItems,
-    leaderboardsItem,
     visibleToolsItems,
 } from './topbar-nav-items';
 
@@ -46,18 +45,6 @@ export const Topbar = ({ featuredPatrons }: Partial<TopbarProps>) => {
 
             <div className={topbarStyles.nav}>
                 <NavGroup label="Explore" items={exploreItems} />
-                <Link
-                    href={leaderboardsItem.href}
-                    className={`${navGroupStyles.trigger} ${
-                        pathname === leaderboardsItem.href ||
-                        pathname.startsWith(`${leaderboardsItem.href}/`)
-                            ? navGroupStyles.active
-                            : ''
-                    }`}
-                >
-                    {leaderboardsItem.label}
-                    <sup className={navGroupStyles.beta}>beta</sup>
-                </Link>
                 <NavGroup label="Compete" items={competeItems} />
                 <NavGroup label="Tools" items={visibleToolsItems(username)} />
                 <AdminNavGroup adminLink={adminLink} />

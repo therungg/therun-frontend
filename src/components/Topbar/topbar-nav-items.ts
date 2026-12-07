@@ -38,14 +38,3 @@ export const aboutItems: NavItem[] = [
     { href: '/patreon', label: 'Support' },
     { href: '/contact', label: 'Contact' },
 ];
-
-/**
- * Top level, beside the groups rather than inside one: the boards are the
- * thing people come for, and they look for them by this name. It points at
- * /games, which is where the boards are.
- */
-export const leaderboardsItem: NavItem = {
-    href: '/games',
-    label: 'Leaderboards',
-    beta: true,
-};
