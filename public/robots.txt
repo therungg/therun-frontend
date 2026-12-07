@@ -4,6 +4,8 @@ Disallow: /games/*/run/
 Disallow: /games/*/manage
 Disallow: /games/*/setup
 Disallow: /games/*/standings
+Disallow: /games/*&
+Disallow: /games/*?view=
 Disallow: /admin$
 Disallow: /admin/
 Disallow: /settings$
