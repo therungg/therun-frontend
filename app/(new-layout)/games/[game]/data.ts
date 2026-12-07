@@ -171,6 +171,11 @@ export async function loadGamePageData(
         resolved.groups,
         resolvedAll.categories,
     );
+    const notOnSrcBoards = notOnSrc.map(({ id, name, display }) => ({
+        id,
+        name,
+        display,
+    }));
     const selectedIsOpen =
         resolved.selected &&
         !resolved.selected.archived &&
@@ -196,7 +201,7 @@ export async function loadGamePageData(
             },
             activeLevel: null,
             categories,
-            notOnSrc,
+            notOnSrc: notOnSrcBoards,
             groups: resolved.groups,
             showExtensions,
             onExtensions,
@@ -392,7 +397,7 @@ export async function loadGamePageData(
         selectedCategory: selected,
         activeLevel,
         categories,
-        notOnSrc,
+        notOnSrc: notOnSrcBoards,
         groups: resolved.groups,
         showExtensions,
         onExtensions,

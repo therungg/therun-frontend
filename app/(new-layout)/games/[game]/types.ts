@@ -20,6 +20,7 @@ import type {
     BoardTiming,
 } from './filters/board-sort';
 import type { BuiltinFilterState } from './filters/builtin-params';
+import type { NotOnSrcBoard } from './not-on-src';
 import type { ActiveRunner } from './sidebar/active-runners';
 import type { PbRankMap } from './sidebar/pb-ranks';
 
@@ -93,7 +94,7 @@ export interface GamePageData {
      *  the selected board isn't a level board. */
     activeLevel: ResolvedGroup | null;
     categories: ResolvedCategory[];
-    notOnSrc: ResolvedCategory[];
+    notOnSrc: NotOnSrcBoard[];
     groups: ResolvedGroup[];
     /** The game holds a Category Extensions board that was merged in. */
     showExtensions?: boolean;

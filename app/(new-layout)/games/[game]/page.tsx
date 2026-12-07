@@ -341,7 +341,7 @@ export default async function GameRoutePage({
                         own.categories,
                         own.groups,
                         allCategories,
-                    )}
+                    ).map(({ id, name, display }) => ({ id, name, display }))}
                     notOnSrcLabel={
                         catalog.srcMode === 'none'
                             ? 'Other categories'

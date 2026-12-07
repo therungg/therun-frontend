@@ -1,11 +1,11 @@
 'use client';
 
-import type { ResolvedCategory } from '../../../../../types/leaderboards.types';
+import type { NotOnSrcBoard } from '../not-on-src';
 import styles from './level-picker.module.scss';
 import railStyles from './masthead.module.scss';
 
 interface Props {
-    categories: ResolvedCategory[];
+    categories: NotOnSrcBoard[];
     label: string;
     activeCategoryName: string;
     onSelect: (name: string) => void;

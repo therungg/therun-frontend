@@ -9,6 +9,7 @@ import type {
 } from '../../../../../types/leaderboards.types';
 import type { SrcMode } from '../../../../../types/src-board-sync.types';
 import { useBoardNav } from '../filters/use-board-nav';
+import type { NotOnSrcBoard } from '../not-on-src';
 import { CategoryIcon } from '../shared/category-icon';
 import { usePopoverFocus } from '../shared/use-popover-focus';
 import { computeCategoryVisibility } from './category-visibility';
@@ -23,7 +24,7 @@ interface Props {
     groups: ResolvedGroup[];
     selectedCategoryName: string;
     variableKeys: string[];
-    notOnSrc?: ResolvedCategory[];
+    notOnSrc?: NotOnSrcBoard[];
     srcMode?: SrcMode;
 }
 

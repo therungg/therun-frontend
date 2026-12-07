@@ -4,6 +4,8 @@ import type {
     ResolvedGroup,
 } from '../../../../types/leaderboards.types';
 
+export type NotOnSrcBoard = Pick<ResolvedCategory, 'id' | 'name' | 'display'>;
+
 const fold = (display: string) => display.toLowerCase().replace(/\s+/g, '');
 
 export function notOnSrcCategories(

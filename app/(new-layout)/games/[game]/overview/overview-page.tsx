@@ -1,10 +1,7 @@
 import type { Race } from '~app/(new-layout)/races/races.types';
 import Link from '~src/components/link';
 import type { GameModerator } from '../../../../../types/board-claims.types';
-import type {
-    ResolvedCategory,
-    ResolvedGroup,
-} from '../../../../../types/leaderboards.types';
+import type { ResolvedGroup } from '../../../../../types/leaderboards.types';
 import { Panel } from '../../../components/panel.component';
 import { sortCategoriesForDisplay } from '../category-sort';
 import type { ClaimCtaState } from '../claim/claim-cta';
@@ -12,6 +9,7 @@ import { BoardNavRegion } from '../filters/board-nav-region';
 import gamePageStyles from '../game-page.module.scss';
 import { GameHero } from '../header/game-hero';
 import { ViewTabs } from '../header/view-tabs';
+import type { NotOnSrcBoard } from '../not-on-src';
 import { Sidebar } from '../sidebar/sidebar';
 import type { StandingCatalog } from '../sidebar/standing-groups';
 import { SlicePicker } from '../slice/slice-picker';
@@ -42,7 +40,7 @@ interface Props {
     catalog: StandingCatalog;
     readOnly: boolean;
     verificationOn: boolean;
-    notOnSrc: ResolvedCategory[];
+    notOnSrc: NotOnSrcBoard[];
     notOnSrcLabel: string;
 }
 

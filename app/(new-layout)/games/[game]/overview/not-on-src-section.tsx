@@ -1,13 +1,13 @@
 'use client';
 
-import type { ResolvedCategory } from '../../../../../types/leaderboards.types';
 import { useBoardNav } from '../filters/use-board-nav';
 import { NotOnSrcPicker } from '../header/not-on-src-picker';
+import type { NotOnSrcBoard } from '../not-on-src';
 import styles from './overview.module.scss';
 
 interface Props {
     gameSlug: string;
-    categories: ResolvedCategory[];
+    categories: NotOnSrcBoard[];
     label: string;
 }
 

@@ -8,6 +8,7 @@ import type {
 } from '../../../../../types/leaderboards.types';
 import type { SrcMode } from '../../../../../types/src-board-sync.types';
 import { useBoardNav } from '../filters/use-board-nav';
+import type { NotOnSrcBoard } from '../not-on-src';
 import { CategoryIcon } from '../shared/category-icon';
 import { CategoryGroupRow, useCollapsedGroups } from './category-group-row';
 import { computeCategoryVisibility } from './category-visibility';
@@ -26,7 +27,7 @@ interface Props {
     boardCounts?: Record<string, number>;
     /** Board-wide selector default; groups override it one by one. */
     gameDisplayMode?: string | null;
-    notOnSrc?: ResolvedCategory[];
+    notOnSrc?: NotOnSrcBoard[];
     srcMode?: SrcMode;
 }
 

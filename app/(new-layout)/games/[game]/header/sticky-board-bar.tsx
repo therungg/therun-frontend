@@ -3,6 +3,7 @@ import type {
     ResolvedGroup,
 } from '../../../../../types/leaderboards.types';
 import type { SrcMode } from '../../../../../types/src-board-sync.types';
+import type { NotOnSrcBoard } from '../not-on-src';
 import styles from './masthead.module.scss';
 import { SwitchBoardPopover } from './switch-board-popover';
 
@@ -19,7 +20,7 @@ interface Props {
     groups: ResolvedGroup[];
     selectedCategoryName: string;
     variableKeys: string[];
-    notOnSrc?: ResolvedCategory[];
+    notOnSrc?: NotOnSrcBoard[];
     srcMode?: SrcMode;
 }
 
