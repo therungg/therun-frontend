@@ -175,6 +175,7 @@ interface PageDataGroup {
 
 interface PageDataForCats {
     ungroupedCategories?: PageDataCategoryFlags[];
+    archivedOffSrc?: number[];
     groups?: PageDataGroup[];
     game?: {
         categoryDisplayMode?: string | null;
@@ -373,6 +374,7 @@ export async function resolveCategory(
     // to render.
     const entryById = new Map<number, PageDataCategoryFlags>();
     const groupByCatId = new Map<number, { id: number; name: string }>();
+    const archivedOffSrc = new Set(pageData?.archivedOffSrc ?? []);
     for (const c of pageData?.ungroupedCategories ?? []) {
         entryById.set(c.id, c);
     }
@@ -472,7 +474,7 @@ export async function resolveCategory(
             hideRealTime: entry?.hideRealTime ?? r.hide_real_time ?? false,
             hideGameTime: entry?.hideGameTime ?? r.hide_game_time ?? false,
             rtaFallback: entry?.rtaFallback ?? r.rta_fallback ?? false,
-            onSrc: entry?.onSrc,
+            onSrc: archivedOffSrc.has(r.category_id) ? false : entry?.onSrc,
         };
     });
 
