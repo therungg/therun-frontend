@@ -5,6 +5,7 @@ import type {
     ResolvedCategory,
     ResolvedGroup,
 } from '../../../../types/leaderboards.types';
+import { notOnSrcCategories } from './not-on-src';
 
 export type RootViewDecision =
     | { view: 'redirect' }
@@ -53,6 +54,7 @@ export function decideGameRootView(
      * unreachable for exactly the games that had chosen not to open on it.
      */
     viewParam: string | undefined = undefined,
+    wholeGame: ResolvedCategory[] = categories,
 ): RootViewDecision {
     const featured = categories.filter((c) => !c.archived && c.isMain);
 
@@ -60,9 +62,13 @@ export function decideGameRootView(
         // Exact match on the canonical backend slug, then a normalized fallback
         // (case/space/hyphen-folded) so older display-derived links still land.
         const norm = normalizeSlug(categoryParam);
+        const candidates = [
+            ...featured,
+            ...notOnSrcCategories(categories, groups, wholeGame),
+        ];
         const match =
-            featured.find((c) => c.name === categoryParam) ??
-            featured.find((c) => normalizeSlug(c.name) === norm);
+            candidates.find((c) => c.name === categoryParam) ??
+            candidates.find((c) => normalizeSlug(c.name) === norm);
         return match
             ? { view: 'board', category: match }
             : { view: 'redirect' };

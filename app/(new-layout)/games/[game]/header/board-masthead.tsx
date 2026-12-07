@@ -89,7 +89,8 @@ export function BoardMasthead({
                 categorySections.length === 1 &&
                 categorySections[0].pills.length <= 1
             )) ||
-        levels.groups.length > 0;
+        levels.groups.length > 0 ||
+        data.notOnSrc.length > 0;
 
     const showFilterTier =
         data.variables.some((v) => v.role === 'subcategory') ||
@@ -229,6 +230,8 @@ export function BoardMasthead({
                                     gameDisplayMode={
                                         data.game.categoryDisplayMode
                                     }
+                                    notOnSrc={data.notOnSrc}
+                                    srcMode={data.game.srcMode}
                                 />
                             </div>
                         )}
@@ -264,6 +267,8 @@ export function BoardMasthead({
                     groups={data.groups}
                     selectedCategoryName={category.name}
                     variableKeys={variableKeys}
+                    notOnSrc={data.notOnSrc}
+                    srcMode={data.game.srcMode}
                 />
             )}
         </>

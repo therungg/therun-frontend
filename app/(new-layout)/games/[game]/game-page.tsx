@@ -90,7 +90,7 @@ export function GamePage({
     const verificationOff = !data.game.verificationOn;
     const hideVerified = verificationOff || copy;
 
-    if (data.categories.length === 0) {
+    if (data.categories.length === 0 && data.notOnSrc.length === 0) {
         return (
             <SubmitDialogProvider
                 game={data.game}

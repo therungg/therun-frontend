@@ -116,6 +116,7 @@ export interface ResolvedCategory {
     /** "Put RTA in leaderboard if IGT is not available" — RTA-only runs rank
      * on the game-time board by their real time. */
     rtaFallback?: boolean;
+    onSrc?: boolean;
 }
 
 export interface QuickStats {

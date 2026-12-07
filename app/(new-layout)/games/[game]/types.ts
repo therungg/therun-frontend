@@ -93,6 +93,7 @@ export interface GamePageData {
      *  the selected board isn't a level board. */
     activeLevel: ResolvedGroup | null;
     categories: ResolvedCategory[];
+    notOnSrc: ResolvedCategory[];
     groups: ResolvedGroup[];
     /** The game holds a Category Extensions board that was merged in. */
     showExtensions?: boolean;

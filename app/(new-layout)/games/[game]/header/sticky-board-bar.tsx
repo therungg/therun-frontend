@@ -2,6 +2,7 @@ import type {
     ResolvedCategory,
     ResolvedGroup,
 } from '../../../../../types/leaderboards.types';
+import type { SrcMode } from '../../../../../types/src-board-sync.types';
 import styles from './masthead.module.scss';
 import { SwitchBoardPopover } from './switch-board-popover';
 
@@ -18,6 +19,8 @@ interface Props {
     groups: ResolvedGroup[];
     selectedCategoryName: string;
     variableKeys: string[];
+    notOnSrc?: ResolvedCategory[];
+    srcMode?: SrcMode;
 }
 
 /**
@@ -46,6 +49,8 @@ export function StickyBoardBar({
     groups,
     selectedCategoryName,
     variableKeys,
+    notOnSrc,
+    srcMode,
 }: Props) {
     return (
         <div className={styles.stickyBar}>
@@ -84,6 +89,8 @@ export function StickyBoardBar({
                 groups={groups}
                 selectedCategoryName={selectedCategoryName}
                 variableKeys={variableKeys}
+                notOnSrc={notOnSrc}
+                srcMode={srcMode}
             />
         </div>
     );

@@ -208,6 +208,7 @@ export default async function GameRoutePage({
         groups,
         landingView,
         sp.view,
+        allCategories,
     );
     if (decision.view === 'redirect') {
         redirect(`/games/${encodeURIComponent(resolvedGame.name)}`);

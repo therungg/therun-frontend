@@ -6,12 +6,14 @@ import type {
     ResolvedCategory,
     ResolvedGroup,
 } from '../../../../../types/leaderboards.types';
+import type { SrcMode } from '../../../../../types/src-board-sync.types';
 import { useBoardNav } from '../filters/use-board-nav';
 import { CategoryIcon } from '../shared/category-icon';
 import { CategoryGroupRow, useCollapsedGroups } from './category-group-row';
 import { computeCategoryVisibility } from './category-visibility';
 import { LevelPicker } from './level-picker';
 import styles from './masthead.module.scss';
+import { NotOnSrcPicker } from './not-on-src-picker';
 
 const PENDING_PREFIX = 'category:';
 
@@ -24,6 +26,8 @@ interface Props {
     boardCounts?: Record<string, number>;
     /** Board-wide selector default; groups override it one by one. */
     gameDisplayMode?: string | null;
+    notOnSrc?: ResolvedCategory[];
+    srcMode?: SrcMode;
 }
 
 export function CategoryRail({
@@ -33,6 +37,8 @@ export function CategoryRail({
     variableKeys,
     boardCounts,
     gameDisplayMode,
+    notOnSrc = [],
+    srcMode = 'none',
 }: Props) {
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -71,8 +77,16 @@ export function CategoryRail({
     const { rowState, toggle } = useCollapsedGroups(optimisticSelectedName);
 
     const hasLevels = levels.groups.length > 0;
-    if (sections.length === 0 && !hasLevels) return null;
-    if (sections.length === 1 && sections[0].pills.length <= 1 && !hasLevels)
+    const hasNotOnSrc = notOnSrc.length > 0;
+    const notOnSrcLabel =
+        srcMode === 'none' ? 'Other categories' : 'Not on SRC';
+    if (sections.length === 0 && !hasLevels && !hasNotOnSrc) return null;
+    if (
+        sections.length === 1 &&
+        sections[0].pills.length <= 1 &&
+        !hasLevels &&
+        !hasNotOnSrc
+    )
         return null;
 
     return (
@@ -235,6 +249,26 @@ export function CategoryRail({
                             levels={levels.groups}
                             activeCategoryName={optimisticSelectedName}
                             boardCounts={boardCounts}
+                            onSelect={onSelect}
+                        />
+                    </div>
+                </div>
+            )}
+
+            {hasNotOnSrc && (
+                <div className={styles.block}>
+                    <span className={styles.endcap} id="rail-not-on-src">
+                        {notOnSrcLabel}
+                    </span>
+                    <div
+                        className={styles.well}
+                        role="group"
+                        aria-labelledby="rail-not-on-src"
+                    >
+                        <NotOnSrcPicker
+                            categories={notOnSrc}
+                            label={notOnSrcLabel}
+                            activeCategoryName={optimisticSelectedName}
                             onSelect={onSelect}
                         />
                     </div>

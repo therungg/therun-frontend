@@ -149,6 +149,7 @@ interface PageDataCategoryFlags {
     millisecondsMode?: string;
     requireVideo?: boolean;
     sortAscending?: boolean;
+    onSrc?: boolean;
     // The rest of the board settings — added to every pageData category entry
     // on 2026-08-19 so a zero-run board or a level category can be edited
     // without a stats row. Optional because pageData baked before then lacks
@@ -471,6 +472,7 @@ export async function resolveCategory(
             hideRealTime: entry?.hideRealTime ?? r.hide_real_time ?? false,
             hideGameTime: entry?.hideGameTime ?? r.hide_game_time ?? false,
             rtaFallback: entry?.rtaFallback ?? r.rta_fallback ?? false,
+            onSrc: entry?.onSrc,
         };
     });
 
@@ -521,6 +523,7 @@ export async function resolveCategory(
             hideRealTime: entry.hideRealTime ?? false,
             hideGameTime: entry.hideGameTime ?? false,
             rtaFallback: entry.rtaFallback ?? false,
+            onSrc: entry.onSrc,
         });
     }
 

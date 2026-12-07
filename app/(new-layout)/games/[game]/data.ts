@@ -35,6 +35,7 @@ import {
 } from './filters/board-sort';
 import { parseBuiltinParams } from './filters/builtin-params';
 import { levelSections } from './levels/order';
+import { notOnSrcCategories } from './not-on-src';
 import { deriveActiveRunners } from './sidebar/active-runners';
 import {
     filterPbsToFeatured,
@@ -165,12 +166,19 @@ export async function loadGamePageData(
     const categories = resolved.categories.filter(
         (c) => !c.archived && c.isMain,
     );
-    const selected =
+    const notOnSrc = notOnSrcCategories(
+        resolved.categories,
+        resolved.groups,
+        resolvedAll.categories,
+    );
+    const selectedIsOpen =
         resolved.selected &&
         !resolved.selected.archived &&
-        resolved.selected.isMain
-            ? resolved.selected
-            : (categories[0] ?? null);
+        (resolved.selected.isMain ||
+            notOnSrc.some((c) => c.id === resolved.selected?.id));
+    const selected = selectedIsOpen
+        ? resolved.selected
+        : (categories[0] ?? null);
     if (!selected) {
         const [quickStats, gameMeta] = await Promise.all([
             getQuickStats(game.id),
@@ -188,6 +196,7 @@ export async function loadGamePageData(
             },
             activeLevel: null,
             categories,
+            notOnSrc,
             groups: resolved.groups,
             showExtensions,
             onExtensions,
@@ -383,6 +392,7 @@ export async function loadGamePageData(
         selectedCategory: selected,
         activeLevel,
         categories,
+        notOnSrc,
         groups: resolved.groups,
         showExtensions,
         onExtensions,

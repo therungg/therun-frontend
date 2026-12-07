@@ -7,12 +7,14 @@ import type {
     ResolvedCategory,
     ResolvedGroup,
 } from '../../../../../types/leaderboards.types';
+import type { SrcMode } from '../../../../../types/src-board-sync.types';
 import { useBoardNav } from '../filters/use-board-nav';
 import { CategoryIcon } from '../shared/category-icon';
 import { usePopoverFocus } from '../shared/use-popover-focus';
 import { computeCategoryVisibility } from './category-visibility';
 import { LevelPicker } from './level-picker';
 import styles from './masthead.module.scss';
+import { NotOnSrcPicker } from './not-on-src-picker';
 
 const PENDING_PREFIX = 'category:';
 
@@ -21,6 +23,8 @@ interface Props {
     groups: ResolvedGroup[];
     selectedCategoryName: string;
     variableKeys: string[];
+    notOnSrc?: ResolvedCategory[];
+    srcMode?: SrcMode;
 }
 
 /**
@@ -45,6 +49,8 @@ export function SwitchBoardPopover({
     groups,
     selectedCategoryName,
     variableKeys,
+    notOnSrc = [],
+    srcMode = 'none',
 }: Props) {
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -126,8 +132,16 @@ export function SwitchBoardPopover({
     // Nothing to switch to: same guard as CategoryRail's own "don't render
     // a control for a single board" rule.
     const hasLevels = levels.groups.length > 0;
-    if (sections.length === 0 && !hasLevels) return null;
-    if (sections.length === 1 && sections[0].pills.length <= 1 && !hasLevels)
+    const hasNotOnSrc = notOnSrc.length > 0;
+    const notOnSrcLabel =
+        srcMode === 'none' ? 'Other categories' : 'Not on SRC';
+    if (sections.length === 0 && !hasLevels && !hasNotOnSrc) return null;
+    if (
+        sections.length === 1 &&
+        sections[0].pills.length <= 1 &&
+        !hasLevels &&
+        !hasNotOnSrc
+    )
         return null;
 
     return (
@@ -222,6 +236,26 @@ export function SwitchBoardPopover({
                             </span>
                             <LevelPicker
                                 levels={levels.groups}
+                                activeCategoryName={optimisticSelectedName}
+                                onSelect={onSelect}
+                            />
+                        </div>
+                    )}
+                    {hasNotOnSrc && (
+                        <div
+                            className={styles.switchGroup}
+                            role="group"
+                            aria-labelledby="switch-not-on-src-label"
+                        >
+                            <span
+                                id="switch-not-on-src-label"
+                                className={styles.groupEyebrow}
+                            >
+                                {notOnSrcLabel}
+                            </span>
+                            <NotOnSrcPicker
+                                categories={notOnSrc}
+                                label={notOnSrcLabel}
                                 activeCategoryName={optimisticSelectedName}
                                 onSelect={onSelect}
                             />
