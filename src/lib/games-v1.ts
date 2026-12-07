@@ -85,13 +85,14 @@ export async function resolveGame(slug: string): Promise<ResolvedGame | null> {
         throw e;
     }
     const { id, name, display } = lookup.result;
+    cacheTag(`game-meta:${id}`);
 
     let image: string | null = null;
     try {
-        const body = await v1Fetch<{ result: GamesEndpointRow[] }>(
-            `/v1/runs/games?game_id=${id}&limit=1`,
-        );
-        image = body.result?.[0]?.gameImage ?? null;
+        const data = (await loadCachedGamePageData(id)) as
+            | { game?: { image?: string | null } }
+            | undefined;
+        image = data?.game?.image ?? null;
     } catch {
         // Image is non-essential; degrade gracefully.
     }
