@@ -1,7 +1,10 @@
 import type { Race } from '~app/(new-layout)/races/races.types';
 import Link from '~src/components/link';
 import type { GameModerator } from '../../../../../types/board-claims.types';
-import type { ResolvedGroup } from '../../../../../types/leaderboards.types';
+import type {
+    ResolvedCategory,
+    ResolvedGroup,
+} from '../../../../../types/leaderboards.types';
 import { Panel } from '../../../components/panel.component';
 import { sortCategoriesForDisplay } from '../category-sort';
 import type { ClaimCtaState } from '../claim/claim-cta';
@@ -17,6 +20,7 @@ import { CategoryCard } from './category-card';
 import { CollapsibleSection } from './collapsible-section';
 import type { GameOverviewData } from './data';
 import { ExportAllButton } from './export-all-button';
+import { NotOnSrcSection } from './not-on-src-section';
 import styles from './overview.module.scss';
 
 interface Props {
@@ -38,6 +42,8 @@ interface Props {
     catalog: StandingCatalog;
     readOnly: boolean;
     verificationOn: boolean;
+    notOnSrc: ResolvedCategory[];
+    notOnSrcLabel: string;
 }
 
 interface CardSection {
@@ -122,6 +128,8 @@ export function GameOverviewPage({
     catalog,
     readOnly,
     verificationOn,
+    notOnSrc,
+    notOnSrcLabel,
 }: Props) {
     const sections = sectionize(data.cards, data.groups);
 
@@ -286,6 +294,13 @@ export function GameOverviewPage({
                                     </section>
                                 );
                             })
+                        )}
+                        {notOnSrc.length > 0 && (
+                            <NotOnSrcSection
+                                gameSlug={data.game.name}
+                                categories={notOnSrc}
+                                label={notOnSrcLabel}
+                            />
                         )}
                     </BoardNavRegion>
                     <aside className={gamePageStyles.rail}>

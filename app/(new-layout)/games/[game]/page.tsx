@@ -25,6 +25,7 @@ import { loadGamePageData } from './data';
 import { hasExtensions, splitExtensions } from './extensions/scope';
 import { GamePage } from './game-page';
 import { hasLevels } from './levels/order';
+import { notOnSrcCategories } from './not-on-src';
 import { loadGameOverviewData } from './overview/data';
 import { GameOverviewPage } from './overview/overview-page';
 import { decideGameRootView } from './root-view';
@@ -336,6 +337,16 @@ export default async function GameRoutePage({
                     catalog={{ categories: allCategories, groups: allGroups }}
                     readOnly={catalog.srcMode === 'copy'}
                     verificationOn={catalog.verificationOn}
+                    notOnSrc={notOnSrcCategories(
+                        own.categories,
+                        own.groups,
+                        allCategories,
+                    )}
+                    notOnSrcLabel={
+                        catalog.srcMode === 'none'
+                            ? 'Other categories'
+                            : 'Not on SRC'
+                    }
                 />
             </>
         );
