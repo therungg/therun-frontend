@@ -17,16 +17,10 @@ export const liveRunArrayToMap = (liveData: LiveRun[]) => {
 
     liveData.forEach((l) => {
         if (!l || !l.user) return;
-        let user = l.user.toString();
-
-        const firstLetter = user[0];
-
-        //TODO:: This breaks the sorting if not done this way. Figure out why.
-        if (firstLetter <= '9' && firstLetter >= '0') {
-            user = ` ${user}`;
-        }
-
-        map[user] = l;
+        // Key by the exact username: selection and the detail panel look runs
+        // up by this same string, so rewriting it (e.g. prefixing a space for
+        // names starting with a digit) makes those lookups miss.
+        map[l.user.toString()] = l;
     });
 
     return map;
@@ -61,9 +55,16 @@ export const getRecommendedStream = (
 ): string => {
     let recommendedStream = '';
     const lowercaseUsername = username?.toLowerCase();
+    // Object key order is not importance order: purely numeric usernames are
+    // enumerated first as array indices. Sort explicitly so fallbacks stay on
+    // the most important run.
+    const runsByImportance = sortLiveRuns(
+        Object.values(liveDataMap),
+        'importance',
+    );
 
     if (lowercaseUsername) {
-        const user = Object.values(liveDataMap).find(
+        const user = runsByImportance.find(
             (data) =>
                 data.user && data.user.toLowerCase() === lowercaseUsername,
         );
@@ -71,14 +72,14 @@ export const getRecommendedStream = (
     }
 
     if (!recommendedStream) {
-        const streamingRun = Object.values(liveDataMap).find(
+        const streamingRun = runsByImportance.find(
             (data) => data.currentlyStreaming && data.currentSplitIndex > -1,
         );
         if (streamingRun) recommendedStream = streamingRun.user;
     }
 
     if (!recommendedStream) {
-        const firstRun = Object.values(liveDataMap)[0];
+        const firstRun = runsByImportance[0];
         if (firstRun) recommendedStream = firstRun.user;
     }
 
