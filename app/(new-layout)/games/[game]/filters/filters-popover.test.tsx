@@ -26,6 +26,7 @@ const off = {
     country: null,
     playedon: [],
     allruns: false,
+    splits: false,
 };
 const facets = { countries: ['DE', 'NL'], minDate: '2019-04-02' };
 const route: VariableRow = {

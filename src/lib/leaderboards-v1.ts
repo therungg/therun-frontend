@@ -43,6 +43,7 @@ export interface LeaderboardQuery {
     playedon?: string[];
     /** Every run instead of one entry per runner. Sent as `allruns=1`. */
     allruns?: boolean;
+    splits?: boolean;
     page?: number;
     pageSize?: number;
     /** Sort the board by run date instead of by time. Default 'time'. */
@@ -86,6 +87,7 @@ function buildLeaderboardQS(q: LeaderboardQuery): string {
         sp.set('playedon', q.playedon.join(','));
     }
     if (q.allruns) sp.set('allruns', '1');
+    if (q.splits) sp.set('splits', '1');
     if (q.page) sp.set('page', String(q.page));
     if (q.pageSize) sp.set('pageSize', String(q.pageSize));
     if (q.sort && q.sort !== 'time') sp.set('sort', q.sort);

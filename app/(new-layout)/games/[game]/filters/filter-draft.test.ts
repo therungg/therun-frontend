@@ -16,6 +16,7 @@ const off = {
     country: null,
     playedon: [],
     allruns: false,
+    splits: false,
 };
 
 describe('filter-draft', () => {
@@ -73,6 +74,7 @@ describe('filter-draft', () => {
                     country: 'nl',
                     playedon: ['N64', 'Wii VC'],
                     allruns: false,
+                    splits: false,
                 },
                 varFilters: { route: ['a', 'b'] },
             },

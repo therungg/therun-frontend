@@ -16,6 +16,7 @@ describe('parseBuiltinParams', () => {
             country: null,
             playedon: [],
             allruns: false,
+            splits: false,
         });
         expect(hasBuiltinFilters(s)).toBe(false);
         expect(countBuiltinFilters(s)).toBe(0);
@@ -38,6 +39,7 @@ describe('parseBuiltinParams', () => {
             // Trimmed, blanks dropped, repeat spelling collapsed.
             playedon: ['N64', 'wii'],
             allruns: false,
+            splits: false,
         });
         expect(countBuiltinFilters(s)).toBe(6); // verified, video, range (once), country, two platforms
     });
@@ -58,6 +60,7 @@ describe('parseBuiltinParams', () => {
             country: null,
             playedon: [],
             allruns: false,
+            splits: false,
         });
     });
     it('a lone from or to still counts as one range filter', () => {

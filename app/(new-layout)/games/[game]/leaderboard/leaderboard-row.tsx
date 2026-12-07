@@ -1,7 +1,11 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { BoxArrowUpRight, PlayBtn } from 'react-bootstrap-icons';
+import {
+    BoxArrowUpRight,
+    Clipboard2Data,
+    PlayBtn,
+} from 'react-bootstrap-icons';
 import Link from '~src/components/link';
 import { RunHoverCardAnchor } from '~src/components/run/run-hover-card/run-hover-card-anchor';
 import { DurationToFormatted } from '~src/components/util/datetime';
@@ -563,6 +567,16 @@ export function LeaderboardRow({
                         <PlayBtn size={14} />
                     </a>
                 ))}
+                {entry.splitsHref && (
+                    <Link
+                        href={entry.splitsHref}
+                        className={styles.iconLink}
+                        aria-label="Splits"
+                        title="Splits"
+                    >
+                        <Clipboard2Data size={14} />
+                    </Link>
+                )}
             </td>
         </tr>
     );

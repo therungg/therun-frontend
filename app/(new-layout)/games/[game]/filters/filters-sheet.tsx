@@ -4,6 +4,7 @@ import {
     Calendar3,
     CameraVideo,
     CheckCircle,
+    Clipboard2Data,
     Controller,
     Globe2,
     ListOl,
@@ -170,6 +171,21 @@ export function FiltersSheet({
                         value={b.video ?? ''}
                         options={VIDEO}
                         onChange={(v) => setB({ video: v || null })}
+                    />
+                </section>
+                <section className={styles.group}>
+                    <h3 className={styles.groupLabel} id="flt-splits">
+                        <Clipboard2Data size={13} aria-hidden />
+                        Splits
+                    </h3>
+                    <Segmented
+                        id="flt-splits"
+                        value={b.splits ? 'has' : 'any'}
+                        options={[
+                            { value: 'any', label: 'Any' },
+                            { value: 'has', label: 'Has splits' },
+                        ]}
+                        onChange={(v) => setB({ splits: v === 'has' })}
                     />
                 </section>
                 <section className={styles.group}>

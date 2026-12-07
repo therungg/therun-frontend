@@ -11,7 +11,8 @@ type BuiltinKey =
     | 'to'
     | 'country'
     | 'playedon'
-    | 'allruns';
+    | 'allruns'
+    | 'splits';
 
 /**
  * Single URL-mutation path for the built-in filters (verified / video / date

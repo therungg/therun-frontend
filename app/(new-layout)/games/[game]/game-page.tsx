@@ -371,6 +371,9 @@ export function GamePage({
                                                 allruns:
                                                     data.activeFilters.builtins
                                                         .allruns || undefined,
+                                                splits:
+                                                    data.activeFilters.builtins
+                                                        .splits || undefined,
                                                 pageSize:
                                                     data.activeFilters.pageSize,
                                                 sort: data.activeFilters.sort,

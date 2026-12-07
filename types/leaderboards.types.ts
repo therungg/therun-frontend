@@ -316,6 +316,7 @@ export interface LeaderboardEntry {
     gameTime: number | null;
     runDate: string | null;
     vodUrl?: string | null;
+    splitsHref?: string | null;
     /** Every video the run has when it has more than one; `vodUrl` is the
      *  first of them. Absent/null means the single `vodUrl` (or none). */
     vodUrls?: string[] | null;

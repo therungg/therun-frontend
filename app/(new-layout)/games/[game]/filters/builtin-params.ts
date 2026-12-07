@@ -22,6 +22,7 @@ export interface BuiltinFilterState {
     /** Every run instead of one entry per runner: a runner's slower and
      * beaten runs get their own rows. */
     allruns: boolean;
+    splits: boolean;
 }
 
 export const BUILTIN_PARAM_KEYS = [
@@ -32,6 +33,7 @@ export const BUILTIN_PARAM_KEYS = [
     'country',
     'playedon',
     'allruns',
+    'splits',
 ] as const;
 
 /** The backend keeps at most 50 values and matches case-insensitively, so a
@@ -90,6 +92,7 @@ export function parseBuiltinParams(
         country,
         playedon: parsePlayedOn(sp.playedon),
         allruns: sp.allruns === '1' || sp.allruns === 'true',
+        splits: sp.splits === '1',
     };
 }
 
@@ -116,7 +119,8 @@ export function countBuiltinFilters(s: BuiltinFilterState): number {
         // One per platform, not one for the group: the band draws a chip per
         // value, and a count that says "1" next to three chips reads wrong.
         s.playedon.length +
-        (s.allruns ? 1 : 0)
+        (s.allruns ? 1 : 0) +
+        (s.splits ? 1 : 0)
     );
 }
 

@@ -67,6 +67,14 @@ export function ActiveFilterChips({ defs, selected, builtins }: Props) {
             onRemove: () => setBuiltin('allruns', null),
         });
     }
+    if (builtins.splits) {
+        builtinChips.push({
+            key: 'splits',
+            label: 'Has splits',
+            text: 'Has splits',
+            onRemove: () => setBuiltin('splits', null),
+        });
+    }
     if (builtins.video) {
         const text =
             builtins.video === 'required' ? 'Video required' : 'No video';

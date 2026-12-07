@@ -31,6 +31,7 @@ const builtins = {
     country: 'NL',
     playedon: [] as string[],
     allruns: false,
+    splits: false,
 };
 
 describe('ActiveFilterChips built-ins', () => {
@@ -81,6 +82,7 @@ describe('ActiveFilterChips built-ins', () => {
                     country: null,
                     playedon: [],
                     allruns: false,
+                    splits: false,
                 }}
             />,
         );

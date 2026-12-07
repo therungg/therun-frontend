@@ -26,6 +26,7 @@ export function emptyDraft(defaultVerified = false): FilterDraft {
             country: null,
             playedon: [],
             allruns: false,
+            splits: false,
         },
         varFilters: {},
     };
@@ -101,6 +102,8 @@ export function applyDraftToParams(
     else sp.delete('playedon');
     if (b.allruns) sp.set('allruns', '1');
     else sp.delete('allruns');
+    if (b.splits) sp.set('splits', '1');
+    else sp.delete('splits');
     for (const k of variableKeys) {
         const values = d.varFilters[k] ?? [];
         if (values.length > 0) sp.set(k, values.join(','));

@@ -112,6 +112,7 @@ function renderPager(over: {
                 country: null,
                 playedon: [],
                 allruns: false,
+                splits: false,
             }}
             facets={{ countries: [], minDate: null }}
         />,
@@ -191,6 +192,7 @@ describe('LeaderboardPager — un-hide affordance', () => {
                     country: null,
                     playedon: [],
                     allruns: false,
+                    splits: false,
                 }}
                 facets={{ countries: [], minDate: null }}
             />,
