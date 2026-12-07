@@ -221,7 +221,7 @@ export const LiveUserRun = ({
                         <GameImage
                             alt={liveRun.game}
                             src={liveRun.gameImage!}
-                            quality="small"
+                            quality="medium"
                             height={108}
                             width={81}
                             className={styles.liveRunArtImage}
