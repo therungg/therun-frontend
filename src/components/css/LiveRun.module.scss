@@ -272,6 +272,16 @@ a > .liveRunContainer {
     font-style: italic;
 }
 
+.gameLink {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+        color: inherit;
+        text-decoration: underline;
+    }
+}
+
 // ============================================
 // LIVE Badge
 // ============================================

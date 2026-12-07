@@ -7,6 +7,8 @@ import { LiveRun } from '~app/(new-layout)/live/live.types';
 import { LiveSplitTimerComponent } from '~app/(new-layout)/live/live-split-timer.component';
 import { CombinedLeaderboardStat } from '~app/(new-layout)/tournaments/[tournament]/get-combined-tournament-leaderboard.component';
 import { GameImage } from '~src/components/image/gameimage';
+import Link from '~src/components/link';
+import { gameHref } from '~src/lib/game-href';
 import { Count } from '~src/types/game-stats.types';
 import { getColorMode } from '~src/utils/colormode';
 import styles from '../css/LiveRun.module.scss';
@@ -277,12 +279,33 @@ export const LiveUserRun = ({
                             </div>
                             {showGameCategory && (
                                 <div className="text-truncate fs-large">
-                                    {liveRun.game}
+                                    {isUrl ? (
+                                        liveRun.game
+                                    ) : (
+                                        <Link
+                                            href={gameHref(liveRun.game)}
+                                            className={styles.gameLink}
+                                        >
+                                            {liveRun.game}
+                                        </Link>
+                                    )}
                                 </div>
                             )}
                             {showGameCategory && (
                                 <div className={styles.liveRunCategory}>
-                                    {liveRun.category}
+                                    {isUrl ? (
+                                        liveRun.category
+                                    ) : (
+                                        <Link
+                                            href={gameHref(
+                                                liveRun.game,
+                                                liveRun.category,
+                                            )}
+                                            className={styles.gameLink}
+                                        >
+                                            {liveRun.category}
+                                        </Link>
+                                    )}
                                 </div>
                             )}
 

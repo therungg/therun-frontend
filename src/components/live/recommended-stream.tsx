@@ -8,6 +8,7 @@ import { LiveSplitTimerComponent } from '~app/(new-layout)/live/live-split-timer
 import { Split } from '~src/common/types';
 import Link from '~src/components/link';
 import { LiverunStatsPanel } from '~src/components/live/liverun-stats-panel';
+import { gameHref } from '~src/lib/game-href';
 import { SplitStatus, Status } from '~src/types/splits.types';
 import { getColorMode } from '~src/utils/colormode';
 import styles from '../css/LiveRun.module.scss';
@@ -303,11 +304,25 @@ export const RecommendedStream = ({
                                 <UserLink username={liveRun.user} />
                             </div>
                             <span className={styles.heroGameLabel}>
-                                {liveRun.game}
+                                <Link
+                                    href={gameHref(liveRun.game)}
+                                    className={styles.gameLink}
+                                >
+                                    {liveRun.game}
+                                </Link>
                                 {' · '}
-                                <span className={styles.heroCategoryLabel}>
+                                <Link
+                                    href={gameHref(
+                                        liveRun.game,
+                                        liveRun.category,
+                                    )}
+                                    className={clsx(
+                                        styles.gameLink,
+                                        styles.heroCategoryLabel,
+                                    )}
+                                >
                                     {liveRun.category}
-                                </span>
+                                </Link>
                             </span>
                         </div>
                     </div>
