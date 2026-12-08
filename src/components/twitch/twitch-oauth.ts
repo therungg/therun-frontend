@@ -21,8 +21,10 @@ export const sanitizeReturnTo = (value: string | null | undefined): string => {
 
 export const getTwitchOAuthURL = ({
     returnTo = '/',
+    extraScope,
 }: {
     returnTo?: string;
+    extraScope?: string;
 }) => {
     const clientId = process.env.NEXT_PUBLIC_TWITCH_OAUTH_CLIENT_ID;
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
@@ -32,7 +34,9 @@ export const getTwitchOAuthURL = ({
         client_id: clientId || '',
         redirect_uri: baseUrl + OAUTH_CALLBACK_PATH,
         response_type: 'code',
-        scope: 'user:read:email+openid',
+        scope: extraScope
+            ? `user:read:email+openid+${extraScope}`
+            : 'user:read:email+openid',
         claims: JSON.stringify({
             id_token: { picture: null },
             userinfo: { preferred_username: null, picture: null },
