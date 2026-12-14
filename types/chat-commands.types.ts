@@ -74,3 +74,36 @@ export const canUseChatCommands = (roles?: Role[]) =>
             'patreon3',
         ].includes(role),
     );
+
+export interface ChatCommandUse {
+    id: number;
+    createdAt: string;
+    channel: string;
+    command: string;
+    argument: string | null;
+    replied: boolean;
+    reply: string | null;
+    error: string | null;
+    chatterLogin: string;
+    tagged: string | null;
+}
+
+export interface ChatCommandUsesPage {
+    items: ChatCommandUse[];
+    nextBefore: number | null;
+}
+
+export interface ChatCommandBlock {
+    chatterTwitchId: string;
+    chatterLogin: string;
+    channel: string;
+    createdAt: string;
+}
+
+export interface ChatCommandsOverview {
+    enabledChannels: number;
+    uses24h: number;
+    failed24h: number;
+    channels: { username: string; uses24h: number; failed24h: number }[];
+    blocks: ChatCommandBlock[];
+}

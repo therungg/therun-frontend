@@ -1,0 +1,56 @@
+@use '../../styles/design-tokens' as *;
+
+.stats {
+    display: flex;
+    gap: $spacing-lg;
+    margin-bottom: $spacing-xl;
+}
+
+.stat {
+    flex: 1;
+    padding: $spacing-md $spacing-lg;
+    border: $section-border;
+    border-radius: $radius-lg;
+    background: var(--bs-secondary-bg);
+}
+
+.statValue {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+}
+
+.statLabel {
+    font-size: $font-size-sm;
+    color: var(--bs-secondary-color);
+}
+
+.section {
+    margin-bottom: $spacing-xl;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+    align-items: flex-end;
+    padding: $spacing-md $spacing-lg;
+}
+
+.check {
+    display: flex;
+    gap: $spacing-xs;
+    align-items: center;
+    font-size: $font-size-sm;
+}
+
+.footer {
+    padding: $spacing-md $spacing-lg;
+}
+
+.failed {
+    color: $accent-red-light;
+}
+
+.nowrap {
+    white-space: nowrap;
+}

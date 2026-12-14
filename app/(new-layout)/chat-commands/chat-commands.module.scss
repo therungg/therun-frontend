@@ -53,3 +53,11 @@
     text-underline-offset: 0.25em;
     cursor: help;
 }
+
+.turnOn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+}

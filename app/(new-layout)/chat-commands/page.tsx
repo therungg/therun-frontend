@@ -7,6 +7,7 @@ import { canUseChatCommands } from '../../../types/chat-commands.types';
 import about from '../about/about.module.scss';
 import styles from './chat-commands.module.scss';
 import { CommandList } from './command-list';
+import { TurnOnButton } from './turn-on-button';
 
 export const metadata = buildMetadata({
     title: 'Chat commands',
@@ -33,11 +34,15 @@ async function Personal() {
     return (
         <>
             <p className={styles.you}>
-                The bot is {enabled ? 'active' : 'inactive'} in your channel.{' '}
-                <Link href="/settings/chat-commands">
-                    {enabled ? 'Settings' : 'Turn on'}
-                </Link>
+                The bot is {enabled ? 'active' : 'inactive'} in your channel.
+                {enabled && (
+                    <>
+                        {' '}
+                        <Link href="/settings/chat-commands">Settings</Link>
+                    </>
+                )}
             </p>
+            {!enabled && <TurnOnButton disabledCommands={disabledCommands} />}
             <CommandList disabled={disabledCommands} />
         </>
     );

@@ -183,6 +183,13 @@ export function MobileMenu({ username, featuredPatrons }: MobileMenuProps) {
                     Exclusions
                 </Link>
                 <Link
+                    href="/admin/chat-commands"
+                    className={styles.link}
+                    onClick={close}
+                >
+                    Chat commands
+                </Link>
+                <Link
                     href="/admin/duplicate-runs"
                     className={styles.link}
                     onClick={close}
