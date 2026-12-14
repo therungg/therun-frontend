@@ -90,6 +90,7 @@ function AdminNavGroup({
                 </Can>
                 <Can I="moderate" a="roles">
                     {adminLink('/admin/roles', 'Roles')}
+                    {adminLink('/admin/users', 'Users')}
                     {adminLink('/admin/move-user', 'Merge Accounts')}
                 </Can>
                 <Can I="moderate" a="admins">

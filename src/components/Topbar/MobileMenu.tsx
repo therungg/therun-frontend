@@ -160,6 +160,13 @@ export function MobileMenu({ username, featuredPatrons }: MobileMenuProps) {
                     Roles
                 </Link>
                 <Link
+                    href="/admin/users"
+                    className={styles.link}
+                    onClick={close}
+                >
+                    Users
+                </Link>
+                <Link
                     href="/admin/move-user"
                     className={styles.link}
                     onClick={close}

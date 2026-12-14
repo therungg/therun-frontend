@@ -10,12 +10,16 @@ export async function getPaginatedUsers(
     search = '',
     role = '',
     sessionId?: string,
+    sort?: string,
+    dir?: string,
 ): Promise<PaginatedData<UserWithRoles>> {
     const params = new URLSearchParams();
     params.set('page', page.toString());
     params.set('pageSize', pageSize.toString());
     if (search) params.set('search', search);
     if (role) params.set('role', role);
+    if (sort) params.set('sort', sort);
+    if (dir) params.set('dir', dir);
 
     return apiFetch<PaginatedData<UserWithRoles>>(
         `/admin/users?${params.toString()}`,
