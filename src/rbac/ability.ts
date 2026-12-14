@@ -87,6 +87,7 @@ const rolePermissions: Record<Role, DefinePermissions> = {
         can('view-restricted', 'stories');
         can('edit', 'stories', { user: user.username });
     },
+    'chat-commands-beta': function () {},
     'board-admin': function (_user, { can }) {
         can('edit', 'leaderboard');
         can('edit', 'moderators');

@@ -25,6 +25,7 @@ export const competeItems: NavItem[] = [
 export const toolsItems: NavItem[] = [
     { href: '/tools/retime', label: 'Retime' },
     { href: '/tools/compare', label: 'Compare runners' },
+    { href: '/chat-commands', label: 'Chat commands' },
     { href: '/upload', label: 'Upload', loggedIn: true },
     { href: '/settings/livesplit', label: 'LiveSplit setup', loggedIn: true },
 ];

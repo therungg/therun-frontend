@@ -1,0 +1,55 @@
+.usage,
+.more,
+.answer {
+    margin: 0;
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+}
+
+.usage,
+.more span {
+    font-family: var(--bs-font-monospace);
+    color: var(--bs-body-color);
+}
+
+.answer {
+    margin-top: 0.375rem;
+}
+
+.list {
+    margin-top: 1rem;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.you {
+    margin: 1.5rem 0 0;
+    font-size: 0.875rem;
+}
+
+.off {
+    opacity: 0.5;
+}
+
+.offNote,
+.also {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--bs-secondary-color);
+}
+
+.also {
+    display: none;
+}
+
+@media (hover: none) {
+    .also {
+        display: block;
+    }
+}
+
+.aliased {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.25em;
+    cursor: help;
+}

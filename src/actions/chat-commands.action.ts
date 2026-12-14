@@ -1,5 +1,7 @@
 'use server';
 
+import { updateTag } from 'next/cache';
+import { chatCommandsTag } from '~src/lib/chat-commands';
 import type { CommandName, SaveResult } from '../../types/chat-commands.types';
 import { getSession } from './session.action';
 
@@ -25,6 +27,8 @@ export async function saveChatCommands(input: {
         .then((response) => response.json())
         .then((body) => body.result as SaveResult | undefined)
         .catch(() => undefined);
+
+    if (result?.ok) updateTag(chatCommandsTag(session.username));
 
     return result ?? { ok: false, code: 'twitch_error' };
 }

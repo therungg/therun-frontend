@@ -7,6 +7,7 @@ export const ROOT_ROUTES: ReadonlySet<string> = new Set([
     'admin',
     'api',
     'blog',
+    'chat-commands',
     'components',
     'contact',
     'data',

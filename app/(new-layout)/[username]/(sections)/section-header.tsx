@@ -13,6 +13,7 @@ import {
 import { userHref } from '~src/lib/user-href';
 import type { RunnerProfileHead } from '../../../../types/runner-profile.types';
 import { RunnerAvatar } from '../../games/[game]/leaderboard/runner-avatar';
+import { ChatCommandsLink } from './chat-commands-link';
 import { EditProfileLink } from './edit-profile-link';
 import { LocalTime } from './local-time';
 import { RenameNotice } from './rename-notice';
@@ -175,6 +176,11 @@ export function SectionHeader({ head }: { head: RunnerProfileHead }) {
                             </li>
                         );
                     })}
+                    {canEdit ? (
+                        <Suspense fallback={null}>
+                            <ChatCommandsLink name={runner.name} />
+                        </Suspense>
+                    ) : null}
                 </ul>
             ) : null}
         </header>

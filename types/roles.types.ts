@@ -7,6 +7,7 @@ export const manageableRoles: Role[] = [
     'event-admin',
     'event-creator',
     'tournament-creator',
+    'chat-commands-beta',
 ];
 
 export const assignableRoles: ManageableRole[] = [
@@ -14,6 +15,7 @@ export const assignableRoles: ManageableRole[] = [
     'event-admin',
     'event-creator',
     'tournament-creator',
+    'chat-commands-beta',
 ];
 
 export type ManageableRole = (typeof manageableRoles)[number];

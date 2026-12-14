@@ -1,8 +1,15 @@
+import { cacheLife, cacheTag } from 'next/cache';
 import { ChatCommandsSettings } from '../../types/chat-commands.types';
+
+export const chatCommandsTag = (username: string) =>
+    `chat-commands:${username.toLowerCase()}`;
 
 export const getChatCommands = async (
     username: string,
 ): Promise<ChatCommandsSettings> => {
+    'use cache';
+    cacheLife('minutes');
+    cacheTag(chatCommandsTag(username));
     const storyApiUrl = process.env.NEXT_PUBLIC_STORIES_API_URL as string;
 
     const url =

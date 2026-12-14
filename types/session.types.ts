@@ -3,6 +3,7 @@ export interface UserPreferences {
     /** Absent reads as true. */
     autoSubmitPbs?: boolean;
     openData?: boolean;
+    chatTags?: boolean;
 }
 
 export interface User {
@@ -42,6 +43,7 @@ export type Role =
     | 'patreon3'
     | 'moderator'
     | 'story-beta-user'
+    | 'chat-commands-beta'
     | 'board-admin'
     | 'board-moderator'
     | 'race-admin'

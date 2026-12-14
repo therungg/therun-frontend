@@ -1,6 +1,7 @@
 // Pure IA for /settings. No React, no fetching.
 import {
     BookHalf,
+    ChatDots,
     CloudUpload,
     Gear,
     Heart,
@@ -20,6 +21,7 @@ export type SettingsItemId =
     | 'appearance'
     | 'livesplit'
     | 'story-mode'
+    | 'chat-commands'
     | 'import';
 
 export const SETTINGS_GROUPS: NavGroup[] = [
@@ -46,6 +48,7 @@ export const SETTINGS_GROUPS: NavGroup[] = [
         items: [
             { id: 'livesplit', label: 'LiveSplit key' },
             { id: 'story-mode', label: 'Story Mode' },
+            { id: 'chat-commands', label: 'Chat commands' },
             { id: 'import', label: 'Import from speedrun.com' },
         ],
     },
@@ -59,6 +62,7 @@ export const SETTINGS_ICONS: Record<SettingsItemId, IconType> = {
     appearance: Palette,
     livesplit: Key,
     'story-mode': BookHalf,
+    'chat-commands': ChatDots,
     import: CloudUpload,
 };
 
