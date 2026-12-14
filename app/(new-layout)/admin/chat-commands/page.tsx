@@ -53,7 +53,10 @@ export default async function ChatCommandsAdminPage(props: {
             <h1 className={styles.pageTitle}>Chat commands</h1>
 
             <div className={local.stats}>
-                <div className={local.stat}>
+                <div
+                    className={local.stat}
+                    title={overview.enabledUsernames.join(', ')}
+                >
                     <div className={local.statValue}>
                         {overview.enabledChannels}
                     </div>

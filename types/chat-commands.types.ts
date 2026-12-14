@@ -102,6 +102,7 @@ export interface ChatCommandBlock {
 
 export interface ChatCommandsOverview {
     enabledChannels: number;
+    enabledUsernames: string[];
     uses24h: number;
     failed24h: number;
     channels: { username: string; uses24h: number; failed24h: number }[];
