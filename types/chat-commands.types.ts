@@ -1,5 +1,3 @@
-import { Role } from './session.types';
-
 export const COMMANDS = [
     'pb',
     'sob',
@@ -63,17 +61,6 @@ export type SaveResult =
           ok: false;
           code: 'needs_permission' | 'no_twitch_account' | 'twitch_error';
       };
-
-export const canUseChatCommands = (roles?: Role[]) =>
-    !!roles?.some((role) =>
-        [
-            'admin',
-            'chat-commands-beta',
-            'patreon1',
-            'patreon2',
-            'patreon3',
-        ].includes(role),
-    );
 
 export interface ChatCommandUse {
     id: number;

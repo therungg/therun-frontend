@@ -3,7 +3,6 @@ import { getSession } from '~src/actions/session.action';
 import { getChatCommands } from '~src/lib/chat-commands';
 import { getUserPreferences } from '~src/lib/user-preferences';
 import buildMetadata from '~src/utils/metadata';
-import { canUseChatCommands } from '../../../../types/chat-commands.types';
 import styles from '../settings.module.scss';
 import { ChatCommands } from './chat-commands-settings';
 
@@ -22,7 +21,6 @@ export default async function ChatCommandsSettingsPage() {
             <Suspense>
                 <ChatCommands
                     settings={settings}
-                    allowed={canUseChatCommands(session.roles)}
                     chatTags={prefs.chatTags ?? true}
                 />
             </Suspense>

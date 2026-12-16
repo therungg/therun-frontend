@@ -1,9 +1,9 @@
 import { Suspense } from 'react';
 import { getSession } from '~src/actions/session.action';
 import Link from '~src/components/link';
+import { getTwitchOAuthURL } from '~src/components/twitch/twitch-oauth';
 import { getChatCommands } from '~src/lib/chat-commands';
 import buildMetadata from '~src/utils/metadata';
-import { canUseChatCommands } from '../../../types/chat-commands.types';
 import about from '../about/about.module.scss';
 import styles from './chat-commands.module.scss';
 import { CommandList } from './command-list';
@@ -16,13 +16,20 @@ export const metadata = buildMetadata({
 
 async function Personal() {
     const session = await getSession();
-    if (!session.username || !canUseChatCommands(session.roles)) {
+    if (!session.username) {
         return (
             <>
                 <p className={styles.you}>
-                    Chat commands are in beta. You need the beta role or to be a{' '}
-                    <Link href="/patron">Patreon supporter</Link> to turn them
-                    on for your channel.
+                    Anyone can use chat commands.{' '}
+                    <a
+                        href={
+                            getTwitchOAuthURL({ returnTo: '/chat-commands' })
+                                .href
+                        }
+                    >
+                        Log in with Twitch
+                    </a>{' '}
+                    to turn them on for your channel.
                 </p>
                 <CommandList />
             </>

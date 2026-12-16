@@ -31,11 +31,9 @@ const OFF_REASONS: Record<string, string> = {
 
 export const ChatCommands = ({
     settings,
-    allowed,
     chatTags,
 }: {
     settings: ChatCommandsSettings;
-    allowed: boolean;
     chatTags: boolean;
 }) => {
     const router = useRouter();
@@ -71,8 +69,7 @@ export const ChatCommands = ({
     };
 
     useEffect(() => {
-        if (resumed.current || !allowed || searchParams.get('chat') !== 'on')
-            return;
+        if (resumed.current || searchParams.get('chat') !== 'on') return;
         resumed.current = true;
         const strip = () => router.replace(pathname, { scroll: false });
         if (current.enabled) {
@@ -80,7 +77,7 @@ export const ChatCommands = ({
             return;
         }
         save(true, current.disabledCommands, false).then(strip);
-    }, [searchParams, router, pathname, current, save, allowed]);
+    }, [searchParams, router, pathname, current, save]);
 
     const toggleCommand = (name: CommandName, on: boolean) => {
         const disabled = on
@@ -101,13 +98,6 @@ export const ChatCommands = ({
 
     return (
         <div className={styles.formSection}>
-            {!allowed && (
-                <p className={styles.storyCategoryDesc}>
-                    Chat commands are in beta. You need the beta role or to be a{' '}
-                    <Link href="/patron">Patreon supporter</Link> to turn them
-                    on.
-                </p>
-            )}
             {current.off && !current.enabled && (
                 <p className={styles.storyCategoryDesc}>
                     Twitch stopped it on{' '}
@@ -127,7 +117,6 @@ export const ChatCommands = ({
                     <Form.Check
                         type="switch"
                         id="chatCommands"
-                        disabled={!allowed}
                         checked={current.enabled}
                         onChange={(e) =>
                             save(
@@ -149,7 +138,6 @@ export const ChatCommands = ({
                             key={name}
                             id={`chatCommand-${name}`}
                             label={`!${name}`}
-                            disabled={!allowed}
                             checked={!current.disabledCommands.includes(name)}
                             onChange={(e) =>
                                 toggleCommand(name, e.target.checked)

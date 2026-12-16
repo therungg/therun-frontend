@@ -7,7 +7,7 @@ import Link from '~src/components/link';
 import { BunnyIcon } from '~src/icons/bunny-icon';
 import styles from './styles/support-notice.module.scss';
 
-const STORAGE_KEY = 'chat-commands-notice-dismissed';
+const STORAGE_KEY = 'chat-commands-everyone-notice-dismissed';
 
 export function ChatCommandsNotice() {
     const pathname = usePathname();
@@ -42,13 +42,12 @@ export function ChatCommandsNotice() {
 
                 <div className={styles.copy}>
                     <strong className={styles.title}>
-                        New feature: Twitch Chat Commands
+                        Twitch Chat Commands are now for everyone
                     </strong>
                     <p className={styles.description}>
-                        Chat commands are now in beta! This Twitch bot gives you
-                        a ton of information about your live runs, profile,
-                        stats, leaderboards and much more. Supporters can try it
-                        out now at{' '}
+                        Anyone can now use our Twitch bot! Your chat can ask it
+                        about your live runs, profile, stats, leaderboards and
+                        much more. Turn it on for your channel at{' '}
                         <Link href="/chat-commands">
                             therun.gg/chat-commands
                         </Link>
