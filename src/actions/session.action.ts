@@ -20,7 +20,7 @@ export const createSession = async (code: string) => {
         code,
     );
 
-    const twitchSessionId = await generateSession({
+    const session = await generateSession({
         accessToken: loginData.access_token,
         refreshToken: loginData.refresh_token,
         expiresIn: loginData.expires_in,
@@ -29,13 +29,13 @@ export const createSession = async (code: string) => {
             picture: userInfo.picture,
         },
     });
-    if (twitchSessionId) {
-        return {
-            username: userInfo.preferred_username,
-            picture: userInfo.picture,
-            id: twitchSessionId,
-        };
-    }
+
+    return {
+        username: userInfo.preferred_username,
+        picture: userInfo.picture,
+        id: session.id,
+        error: session.error,
+    };
 };
 
 export const getSession = cache(async (): Promise<User> => {
