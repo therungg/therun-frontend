@@ -21,7 +21,14 @@ export async function afterLoginRedirect(request: NextRequest) {
 
     const headers = new Headers();
     if (code) {
-        const { id } = (await createSession(code)) || {};
+        const { id, error } = (await createSession(code)) || {};
+        if (error) {
+            const page =
+                error === 'The user is banned'
+                    ? '/login-failed/banned'
+                    : '/login-failed';
+            return NextResponse.redirect(`${baseUrl}${page}`, { status: 302 });
+        }
         if (id) {
             headers.append(
                 'Set-Cookie',
