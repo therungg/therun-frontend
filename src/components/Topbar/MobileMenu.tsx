@@ -197,6 +197,13 @@ export function MobileMenu({ username, featuredPatrons }: MobileMenuProps) {
                     Chat commands
                 </Link>
                 <Link
+                    href="/admin/clip-moments"
+                    className={styles.link}
+                    onClick={close}
+                >
+                    Clip moments
+                </Link>
+                <Link
                     href="/admin/duplicate-runs"
                     className={styles.link}
                     onClick={close}

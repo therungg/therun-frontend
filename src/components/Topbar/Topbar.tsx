@@ -97,6 +97,7 @@ function AdminNavGroup({
                     {adminLink('/admin/mod-actions', 'Mod actions')}
                     {adminLink('/admin/exclusions', 'Exclusions')}
                     {adminLink('/admin/chat-commands', 'Chat commands')}
+                    {adminLink('/admin/clip-moments', 'Clip moments')}
                     {adminLink('/admin/duplicate-runs', 'Duplicate runs')}
                     {adminLink('/admin/src-identity', 'SRC identity requests')}
                     {adminLink('/admin/board-claims', 'Board claims')}

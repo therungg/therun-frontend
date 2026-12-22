@@ -1,0 +1,29 @@
+@use '../../styles/design-tokens' as *;
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+    align-items: flex-end;
+    padding: $spacing-md $spacing-lg;
+}
+
+.check {
+    display: flex;
+    gap: $spacing-xs;
+    align-items: center;
+    font-size: $font-size-sm;
+}
+
+.footer {
+    padding: $spacing-md $spacing-lg;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.muted {
+    font-size: $font-size-sm;
+    color: var(--bs-secondary-color);
+}
