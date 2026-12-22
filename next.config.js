@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     cacheComponents: true,
+    partialPrefetching: false,
     // The admin API-reference page reads docs/openapi/*.yaml at request time;
     // keep those bundled into the server trace.
     outputFileTracingIncludes: {
@@ -11,7 +12,6 @@ const nextConfig = {
     },
     reactCompiler: true,
     experimental: {
-        useCache: true,
         serverActions: {
             bodySizeLimit: '25mb',
         },

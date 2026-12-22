@@ -20,6 +20,7 @@ export const ROOT_ROUTES: ReadonlySet<string> = new Set([
     'games',
     'leaderboards',
     'live',
+    'login-failed',
     'marathon',
     'media',
     'moist-setup',
