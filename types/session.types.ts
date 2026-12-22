@@ -4,6 +4,7 @@ export interface UserPreferences {
     autoSubmitPbs?: boolean;
     openData?: boolean;
     chatTags?: boolean;
+    feedNotifications?: boolean;
 }
 
 export interface User {

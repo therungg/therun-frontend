@@ -1,6 +1,9 @@
 import { getBaseUrl } from '~src/actions/base-url.action';
 import { getSession } from '~src/actions/session.action';
-import { getUserPatreonData } from '~src/actions/user-patreon-data.action';
+import {
+    getUserPatreonData,
+    linkPatreonAccount,
+} from '~src/actions/user-patreon-data.action';
 import buildMetadata from '~src/utils/metadata';
 import styles from '../settings.module.scss';
 import { LoginWithPatreon } from './login-with-patreon';
@@ -13,8 +16,11 @@ export default async function PatreonSettingsPage(props: {
     const session = await getSession();
     if (!session.id || !session.username) return null;
     const baseUrl = await getBaseUrl();
-    const data = await getUserPatreonData(searchParams);
-    const linkFailed = !!searchParams.code && !data;
+    const link =
+        searchParams.code && !searchParams.scope
+            ? await linkPatreonAccount(searchParams.code)
+            : null;
+    const data = link ? link.data : await getUserPatreonData();
 
     return (
         <div className={styles.pane}>
@@ -25,7 +31,14 @@ export default async function PatreonSettingsPage(props: {
                 <PatreonStatus tier={data.tier} />
             ) : (
                 <>
-                    {linkFailed && (
+                    {link?.notFound && (
+                        <p role="alert">
+                            No membership found for the Patreon account{' '}
+                            {link.notFound}. Check that you are logged in to the
+                            Patreon account you pledged with.
+                        </p>
+                    )}
+                    {link && !link.notFound && (
                         <p role="alert">
                             Linking your Patreon account failed. Try again.
                         </p>

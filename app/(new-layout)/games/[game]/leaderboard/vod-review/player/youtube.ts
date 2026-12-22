@@ -1,4 +1,4 @@
-import type { PlaybackRate, VodPlayer } from './types';
+import type { PlaybackRate, PlayerOptions, VodPlayer } from './types';
 
 // Minimal typing of the parts of the IFrame API we use.
 interface YTPlayerLike {
@@ -10,13 +10,18 @@ interface YTPlayerLike {
     setPlaybackRate(rate: number): void;
     destroy(): void;
 }
+interface YTEvents {
+    onReady: () => void;
+    onError: (e: unknown) => void;
+    onStateChange?: (e: { data: number }) => void;
+}
 interface YTNamespace {
     Player: new (
         el: HTMLElement,
         opts: {
             videoId: string;
             playerVars: Record<string, string | number>;
-            events: { onReady: () => void; onError: (e: unknown) => void };
+            events: YTEvents;
         },
     ) => YTPlayerLike;
 }
@@ -57,6 +62,7 @@ function loadYouTubeApi(): Promise<YTNamespace> {
 export function createYouTubePlayer(
     el: HTMLElement,
     videoId: string,
+    options?: PlayerOptions,
 ): VodPlayer {
     let player: YTPlayerLike | null = null;
     // Create an inner container so the YouTube API can replace it without
@@ -64,27 +70,36 @@ export function createYouTubePlayer(
     // YouTube replaces the inner div, which React never tracked.
     const inner = document.createElement('div');
     el.appendChild(inner);
+    const playerVars: Record<string, string | number> = {
+        enablejsapi: 1,
+        origin: window.location.origin,
+        rel: 0,
+        controls: 1,
+        playsinline: 1,
+    };
+    if (options?.start) playerVars.start = Math.floor(options.start);
+    if (options?.muted) playerVars.mute = 1;
     const ready = loadYouTubeApi().then(
         (YT) =>
             new Promise<void>((resolve, reject) => {
+                const events: YTEvents = {
+                    onReady: () => resolve(),
+                    onError: () =>
+                        reject(
+                            new Error('The YouTube player refused this video.'),
+                        ),
+                };
+                if (options?.loop) {
+                    events.onStateChange = (e) => {
+                        if (e.data !== 0) return;
+                        player?.seekTo(options.start ?? 0, true);
+                        player?.playVideo();
+                    };
+                }
                 player = new YT.Player(inner, {
                     videoId,
-                    playerVars: {
-                        enablejsapi: 1,
-                        origin: window.location.origin,
-                        rel: 0,
-                        controls: 1,
-                        playsinline: 1,
-                    },
-                    events: {
-                        onReady: () => resolve(),
-                        onError: () =>
-                            reject(
-                                new Error(
-                                    'The YouTube player refused this video.',
-                                ),
-                            ),
-                    },
+                    playerVars,
+                    events,
                 });
             }),
     );

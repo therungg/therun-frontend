@@ -17,7 +17,7 @@ export default async function AppearancePage(props: {
     const searchParams = await props.searchParams;
     const session = await getSession();
     if (!session.id || !session.username) return null;
-    const data = await getUserPatreonData({});
+    const data = await getUserPatreonData();
     const themeSettings = await getThemeSettings(session.username).catch(
         () => null,
     );

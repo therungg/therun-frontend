@@ -1,6 +1,7 @@
 'use client';
 
 import { Discord } from 'react-bootstrap-icons';
+import { FollowButton } from '~src/components/follow/follow-button';
 import Link from '~src/components/link';
 import type { GameMetadata } from '~src/lib/game-mgmt';
 import { formatCount, formatHours } from '~src/utils/format-stats';
@@ -343,6 +344,10 @@ export function GameHero({
                             </a>
                         );
                     })}
+                    <FollowButton
+                        target={{ kind: 'game', id: game.id }}
+                        className={styles.quietChip}
+                    />
                     {(canManage || canModerate) && (
                         <Link
                             href={`/games/${encodeURIComponent(game.name)}/manage`}

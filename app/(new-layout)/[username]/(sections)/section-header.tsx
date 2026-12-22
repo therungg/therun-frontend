@@ -2,6 +2,7 @@ import { type CSSProperties, Suspense } from 'react';
 import { Bluesky, Twitch, Twitter, Youtube } from 'react-bootstrap-icons';
 import { SRC_ARCHIVE_URL } from '~app/(new-layout)/components/open-data-licence';
 import { countries } from '~src/common/countries';
+import { FollowButton } from '~src/components/follow/follow-button';
 import Link from '~src/components/link';
 import { NameAsPatreon } from '~src/components/patreon/patreon-name';
 import { getTwitchOAuthURL } from '~src/components/twitch/twitch-oauth';
@@ -141,6 +142,11 @@ export function SectionHeader({ head }: { head: RunnerProfileHead }) {
                     <Suspense fallback={null}>
                         <EditProfileLink name={runner.name} />
                     </Suspense>
+                    <FollowButton
+                        target={{ kind: 'runner', name: runner.name }}
+                        className={styles.follow}
+                        followingClassName={styles.editProfile}
+                    />
                 </div>
             ) : null}
             {bio ? <p className={styles.bio}>{bio}</p> : null}

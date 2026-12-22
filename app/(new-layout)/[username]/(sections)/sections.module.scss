@@ -259,6 +259,11 @@
     white-space: nowrap;
 }
 
+.follow {
+    @include board.board-btn-primary;
+    white-space: nowrap;
+}
+
 .nav {
     display: flex;
     gap: dt.$spacing-xl;

@@ -12,6 +12,7 @@ export interface NavItem {
 // Static groups (always visible, no auth/RBAC conditions)
 export const exploreItems: NavItem[] = [
     { href: '/live', label: 'Live', live: true },
+    { href: '/feed', label: 'Feed' },
     { href: '/runs', label: 'Runs' },
     { href: '/games', label: 'Games', beta: true },
     { href: '/recap', label: 'Recap' },

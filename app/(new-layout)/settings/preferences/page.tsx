@@ -17,6 +17,7 @@ export default async function PreferencesPage() {
                 hideStreaks={prefs.hideStreaks ?? false}
                 autoSubmitPbs={prefs.autoSubmitPbs ?? true}
                 openData={prefs.openData ?? true}
+                feedNotifications={prefs.feedNotifications ?? true}
             />
         </div>
     );

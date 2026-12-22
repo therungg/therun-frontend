@@ -18,6 +18,12 @@ export interface VodPlayer {
     destroy(): void;
 }
 
+export interface PlayerOptions {
+    start?: number;
+    muted?: boolean;
+    loop?: boolean;
+}
+
 export type VodTarget =
     | { kind: 'youtube'; id: string }
     | { kind: 'twitch'; id: string };

@@ -60,6 +60,22 @@ export function videoSource(url: string | null): string | null {
     return 'Video';
 }
 
+export function vodStartSeconds(url: string): number {
+    let t: string | null;
+    try {
+        t = new URL(url).searchParams.get('t');
+    } catch {
+        return 0;
+    }
+    const match = t?.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+    if (!match) return 0;
+    return (
+        Number(match[1] ?? 0) * 3600 +
+        Number(match[2] ?? 0) * 60 +
+        Number(match[3] ?? 0)
+    );
+}
+
 export function videoLabel(url: string): string {
     const id = youtubeParser(url);
     if (id) return `YouTube ${id}`;

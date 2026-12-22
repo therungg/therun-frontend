@@ -854,6 +854,8 @@ export type NotificationType =
     | 'run_moved'
     | 'src_runs_claimable'
     | 'src_board_restored'
+    | 'feed_post'
+    | 'feed_reactions'
     | (string & {});
 
 /**

@@ -26,6 +26,12 @@ export async function toggleOpenData(openData: boolean): Promise<ActionResult> {
     return savePreference({ openData });
 }
 
+export async function toggleFeedNotifications(
+    feedNotifications: boolean,
+): Promise<ActionResult> {
+    return savePreference({ feedNotifications });
+}
+
 async function savePreference(
     preference: Partial<UserPreferences>,
 ): Promise<ActionResult> {

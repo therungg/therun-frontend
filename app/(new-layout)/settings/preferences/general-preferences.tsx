@@ -8,6 +8,7 @@ import {
 } from '~app/(new-layout)/games/[game]/manage/shared/form-kit';
 import {
     toggleAutoSubmitPbs,
+    toggleFeedNotifications,
     toggleOpenData,
     toggleStreakVisibility,
 } from '~src/actions/user-preferences.action';
@@ -40,14 +41,20 @@ export function GeneralPreferences({
     hideStreaks,
     autoSubmitPbs,
     openData,
+    feedNotifications,
 }: {
     hideStreaks: boolean;
     autoSubmitPbs: boolean;
     openData: boolean;
+    feedNotifications: boolean;
 }) {
     const streaks = usePreferenceSwitch(hideStreaks, toggleStreakVisibility);
     const submit = usePreferenceSwitch(autoSubmitPbs, toggleAutoSubmitPbs);
     const open = usePreferenceSwitch(openData, toggleOpenData);
+    const feed = usePreferenceSwitch(
+        feedNotifications,
+        toggleFeedNotifications,
+    );
 
     return (
         <>
@@ -83,6 +90,17 @@ export function GeneralPreferences({
                     onChange={open.onChange}
                 />
                 {open.error && <InlineError>{open.error}</InlineError>}
+            </FormSection>
+            <FormSection title="Notifications">
+                <SwitchField
+                    id="feed-notifications"
+                    label="Feed notifications"
+                    hint="When one of your runs is in the feed and when people react to it."
+                    checked={feed.checked}
+                    disabled={feed.pending}
+                    onChange={feed.onChange}
+                />
+                {feed.error && <InlineError>{feed.error}</InlineError>}
             </FormSection>
         </>
     );

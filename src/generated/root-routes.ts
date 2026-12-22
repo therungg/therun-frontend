@@ -16,6 +16,7 @@ export const ROOT_ROUTES: ReadonlySet<string> = new Set([
     'events',
     'fast50',
     'favicon.ico',
+    'feed',
     'frontpage',
     'games',
     'leaderboards',

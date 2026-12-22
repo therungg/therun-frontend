@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { nameHue } from './avatar-hue';
 import styles from './leaderboard.module.scss';
 
@@ -33,6 +33,12 @@ export function RunnerAvatar({
     // Stale Twitch CDN URLs 404; fall back to the monogram instead of a
     // broken-image glyph.
     const [imageFailed, setImageFailed] = useState(false);
+    const image = useRef<HTMLImageElement>(null);
+
+    useEffect(() => {
+        const img = image.current;
+        if (img?.complete && img.naturalWidth === 0) setImageFailed(true);
+    }, []);
     const sizeClass =
         size === 'md'
             ? styles.avatarMd
@@ -52,6 +58,7 @@ export function RunnerAvatar({
         return (
             // eslint-disable-next-line @next/next/no-img-element
             <img
+                ref={image}
                 aria-hidden
                 className={`${sizeClass} ${styles.avatarImage}`}
                 src={picture}

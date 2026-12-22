@@ -1,3 +1,4 @@
+import { formatRunTime } from '~app/(new-layout)/feed/format';
 import { REJECTION_REASONS } from '~app/(new-layout)/games/[game]/manage/moderation/shared/rejection-reasons';
 import {
     buildBoardHref,
@@ -85,6 +86,17 @@ function runSubject(
     return categoryDisplay
         ? `${categoryDisplay} run of ${gameDisplay}`
         : `run of ${gameDisplay}`;
+}
+
+function feedSubject(p: Record<string, unknown>): string {
+    const where =
+        [str(p.gameDisplay), str(p.categoryDisplay)]
+            .filter(Boolean)
+            .join(' ') || 'a game';
+    if (typeof p.time === 'number')
+        return `${formatRunTime(p.time)} in ${where}`;
+    const noun = p.kind === 'race' || p.kind === 'milestone' ? p.kind : 'run';
+    return `${noun} in ${where}`;
 }
 
 /**
@@ -353,6 +365,13 @@ export function describe(n: NotificationRow): string {
         }
         case 'src_board_restored':
             return `${gameDisplay ?? 'Your game'} was restored to speedrun.com by an admin. Its board now copies speedrun.com.`;
+        case 'feed_post':
+            return `Your ${feedSubject(p)} is in the feed. Say something about it?`;
+        case 'feed_reactions': {
+            const people = typeof p.people === 'number' ? p.people : 0;
+            if (people < 1) return `People reacted to your ${feedSubject(p)}.`;
+            return `${people} ${people === 1 ? 'person' : 'people'} reacted to your ${feedSubject(p)}.`;
+        }
         default:
             return 'You have a new notification.';
     }
@@ -459,6 +478,11 @@ export function linkFor(
             return game ? buildManageHref(game) : null;
         case 'src_board_restored':
             return game ? buildBoardHref(game) : null;
+        case 'feed_post':
+        case 'feed_reactions': {
+            const itemId = positiveInt(p.itemId);
+            return itemId != null ? `/feed/${itemId}` : null;
+        }
         default:
             if (!game) return null;
             if (runId != null) return buildRunHref(game, runId);
